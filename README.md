@@ -47,6 +47,7 @@ Needs Windows 10 or 11 (.NET Framework 4.8 is already built in). Rounded corners
 | Link an image to a website | Click the image, then `Ctrl+K` |
 | Code block | Type ```` ``` ```` (or ```` ```python ````) then `Enter` or `Space` |
 | Screenshot to a note (keeps the source) | `Alt+Shift+S` from anywhere |
+| Paste a screenshot with its source | `Ctrl+V` after any normal screenshot (`Win+Shift+S`, `PrtScn`, Copy image) |
 | Quit | Right-click the tray icon > Quit Stickies_Window |
 
 ### Formatting shortcuts
@@ -116,6 +117,19 @@ Change the default font or size in Settings > Text and every note follows: the m
 
 `Alt+Shift+S` from anywhere (or the tray menu), like the Samsung screenshot: the screen freezes, drag over what you want (`Enter` takes the whole screen, `Esc` cancels). A new note opens with the picture and where it came from: the window title and app, and for Chrome, Edge, Brave or Firefox the web address. Point at the picture and the cursor becomes a hand; click it to open that page again (or the app). The screenshot is also copied to the clipboard.
 
+## Paste a screenshot with its source
+
+The other way to take a screenshot, where you stay in control of where it goes. Take a screenshot the normal Windows way (`Win+Shift+S`, `PrtScn`, `Alt+PrtScn`, or "Copy image" in a browser) and paste it into any note with `Ctrl+V` or the right-click Paste. The app watches the clipboard, so it needs no shortcut of its own and nothing changes about how you take the screenshot. When you paste:
+
+- the picture is linked to the window it was taken from, the same link as `Ctrl+K` on a picture: for a browser the page, for another program the program itself. Click the picture to open it, double-click to change the address;
+- the window title (and program) and the web address are written as text under the picture.
+
+Turn it off, or turn off just the text, in Settings > General. It reads the address bar of the browser that was in front (Chrome, Edge, Brave, Firefox, Opera, Vivaldi) and can't tell private windows from normal ones. The tray menu has "Screenshot links: test reading the browser (3 s)" (switch to your browser within 3 seconds and it tells you the address it finds) and "Screenshot links: open log" (`%AppData%\Stickies_Window\screenshot-links.log` lists what it did for each screenshot).
+
+This and `Alt+Shift+S` (which opens a brand new note by itself) both work; use whichever fits.
+
+If `build.bat` ends with "WITHOUT reading browser addresses", the Windows UI Automation libraries weren't found: the build still works but browser addresses are not read (it prints the compiler's reason).
+
 ## Look
 
 - **Corners:** sharp 90-degree corners by default, like macOS Stickies, with a solid 2 pixel black border. Switch to rounded in Settings > Window: rounded notes have no border and use the soft Windows shadow instead (rounded corners need Windows 11).
@@ -155,7 +169,7 @@ Open with `Ctrl+,`, the tray menu, or `Alt+`` ` from anywhere.
 - **Text:** default font, size, style and color for new notes, and the text cursor.
 - **Formatting:** change any formatting shortcut, and whether checked tasks get a strikethrough.
 - **Window:** sharp or rounded corners, title bar icons, snapping notes together.
-- **General:** start with Windows, the shortcuts that work from anywhere (new note `Alt+Shift+T`, Settings `Alt+`` `, and bring all to front `Alt+Shift+F`), and the notes folder. The notes overview shortcut `Alt+Shift+O` also works from anywhere (it can't be changed yet).
+- **General:** start with Windows, screenshot source links (and the text under the picture), the shortcuts that work from anywhere (new note `Alt+Shift+T`, Settings `Alt+`` `, and bring all to front `Alt+Shift+F`), and the notes folder. The notes overview shortcut `Alt+Shift+O` also works from anywhere (it can't be changed yet).
 
 **How a fresh install starts:** font Consolas 17.25 pt, new notes open in the center of the screen, and the new-note color mode is "Start with my color, then cycle" (Yellow first, then the rest in order).
 
