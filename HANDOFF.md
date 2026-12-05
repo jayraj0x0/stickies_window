@@ -25,7 +25,8 @@ Original by Bella (BellaCYC); big rebuild by Jayraj Nakum (jayraj0x0); later fea
 | `ImageLinks.cs` | Links on pictures (Ctrl+K, web paste, click to open, hand cursor), `InputBox` |
 | `Ink.cs` | Ctrl+Shift+P pen / highlighter overlay (layered window over the text) |
 | `Overview.cs` | The glass Notes Overview (layered window + Windows acrylic, custom drawn) |
-| `Screenshot.cs` | Alt+Shift+S capture, source detection (UI Automation for browser URLs) |
+| `Screenshot.cs` | Alt+Shift+S capture, source detection (`SourceDetector`; UI Automation for browser URLs, inside `#if UIA`) |
+| `PasteSource.cs` | Clipboard watcher (`ScreenshotWatcher`): remembers the window a copied picture came from; `NoteForm.PasteWithSource` links the pasted picture and writes title + address under it; `ShotLog` |
 | `Fonts.cs` | Settings font/size change applied to existing notes |
 | `Saving.cs`, `StickyFile.cs` | Save / Save As / Open, `.sticky` files, start with Windows |
 | `SettingsForm.cs` | Settings window |
@@ -40,10 +41,14 @@ Original by Bella (BellaCYC); big rebuild by Jayraj Nakum (jayraj0x0); later fea
 | Notes overview = the island | Done, tested. StillLife-style: tiny dark tab flush to the top edge -> dark glance pill on hover -> small 96% glass plate (no blur, so corners stay round). Folds on mouse leave / Esc / x / click elsewhere. Right-click hides it; Tray > Show Island. |
 | Code block, Notion dark style | Done, tested (dark box tinted by the note color, rounded, One Dark colors) |
 | Screenshot to note with source | Capture + source detection work (URL was read from Chrome). Pictures are found through the text box's own object list (IRichEditOle). One click opens the link (after the double-click time), double-click edits it, hand cursor on hover. **Needs a real-user test.** |
+| Paste a screenshot with its source (PasteSource.cs) | Clipboard listener + foreground tracking were tested on Windows by Jayraj (Brave, Win+Shift+S) in an earlier version that wrapped the picture in a hyperlink; the link now uses the picture-link system (ImageLinks.cs) and the title/address text is added under the picture. **The combined version needs a real-user test.** |
 | Pen / highlighter (Ctrl+Shift+P) | Done, tested |
 | Image links (Ctrl+K) | Done, tested only through the screenshot path |
 
 ## Things to know / known issues
+
+- Two ways to get a screenshot into a note: `Alt+Shift+S` (own overlay, opens a new note) and the normal Windows screenshot + `Ctrl+V` (clipboard watcher in `PasteSource.cs`). Both use `SourceDetector` and the same picture links. The clipboard one remembers a source per clipboard sequence number, so it only attaches to the picture that was really copied (not to later copies). Anything copied inside Stickies_Window itself gets no source.
+- `build.bat` builds with `/define:UIA` and the UI Automation libraries (found in `%WINDIR%\Microsoft.NET\assembly\GAC_MSIL`, else the `WPF` folder). If that fails it prints the compiler's errors and builds again without UIA (browser addresses are then never read). Keep UI Automation code inside `#if UIA`.
 
 - **Code blocks are detected by a dark background color** (`IsCodeBackRef`: luminance < 0.06). Don't use a near-black highlight.
 - Image links are stored two ways: a fingerprint of the picture data (`StoreData.ImageLinks`) and a per-note backup by picture order (`NoteData.ImageUrls`).
