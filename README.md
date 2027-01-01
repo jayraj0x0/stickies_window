@@ -45,7 +45,7 @@ Needs Windows 10 or 11 (.NET Framework 4.8 is already built in). Rounded corners
 | Notes overview (all notes as a stack of cards) | `Ctrl+Shift+O`, `Alt+Shift+O` from anywhere, or the tray menu |
 | Pen / highlighter on the note | `Ctrl+Shift+P` (see below) |
 | Link an image to a website | Click the image, then `Ctrl+K` |
-| Code block | Type ```` ``` ```` (or ```` ```python ````) then `Enter` or `Space` |
+| Code block | Type ```` ``` ```` then `Enter` or `Space`, or select lines and press `Ctrl+Shift+K` (again to undo) |
 | Screenshot to a note (keeps the source) | `Alt+Shift+S` from anywhere |
 | Paste a screenshot with its source | `Ctrl+V` after any normal screenshot (`Win+Shift+S`, `PrtScn`, Copy image) |
 | Quit | Right-click the tray icon > Quit Stickies_Window |
@@ -99,10 +99,15 @@ Like StillLife's island: a tiny dark tab hangs from the **top middle edge of the
 
 ## Code blocks
 
-- Type ```` ``` ```` at the start of a line and press `Enter` or `Space`: a code block starts, labeled `auto`, and it guesses the language from what you type.
-- It looks like Notion's dark code block: a dark rounded box tinted by the note's color (so it feels see-through), a soft border, the language in small gray letters at the top right, and One Dark syntax colors.
-- Type ```` ```python ```` (or `js`, `ts`, `java`, `c#`, `cpp`, `html`, `css`, `sql`, `bash`, `json`) to choose the language. Type a different language on the label line any time to change it.
-- Inside a block, `Enter` keeps the indent. To leave the block, type ```` ``` ```` on its own line and press `Enter`, or press `Enter` on two empty lines.
+Meant for short snippets: a function, a loop, a command.
+
+- **Make one:** type ```` ``` ```` at the start of a line and press `Enter` or `Space`; or select some lines (or stay on a line) and press `Ctrl+Shift+K` (press it again on a block to turn it back into normal text); or copy code from anywhere and press `Ctrl+Shift+V` to paste it as a ready-made block, empty lines and all.
+- **Look:** Consolas text on a dark background that fills a solid rectangle across the note, with syntax colors. There is no language to pick: one set of rules colors comments, strings, numbers, keywords, function names and types in most languages (JavaScript, Python, C, C#, Java, SQL, HTML, CSS, shell, JSON and so on). Empty lines inside a block are dark too, so a block reads as one chunk, and two blocks separated by a normal empty line read as two chunks.
+- **Inside a block:** `Enter` keeps the indent. To leave the block, type ```` ``` ```` on its own line and press `Enter`, or press `Enter` on two empty lines.
+- **Pasting code that already has a dark background** (copied from a web page): empty lines inside what you pasted are filled in, the code is restyled to match, and the non-breaking spaces web pages use for indenting become normal spaces.
+- **How the rectangle is made:** the text box can only color behind characters, so the end of each code line is filled with invisible padding spaces (non-breaking spaces) up to the same width. They are taken out again whenever text leaves the note: Copy, Cut and Save as .txt give clean code. A padded line that would be wider than the note is not padded and wraps like normal text.
+- **Undo:** typing inside a line keeps Undo working. Pressing `Enter`, pasting, or resizing the note in a note that has code blocks clears that note's Undo history, because the padding is fixed up behind the scenes.
+- **Turn it off:** Settings > Text > "Code blocks: make them a solid rectangle". Without it, blocks are the flat version (dark only behind the text), and `Undo` is never cleared.
 - Colors appear a moment after you stop typing. Starting or leaving a block is a single `Ctrl+Z`.
 
 ## Typing languages
